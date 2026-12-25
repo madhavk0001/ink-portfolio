@@ -1,0 +1,7 @@
+assets/props/_sheet.png
+assets/props/_sheet-white.png
+assets/props/contact-sheet*.png
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
