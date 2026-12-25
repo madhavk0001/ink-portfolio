@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>madhav · portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2560;--paper:#f6f2e9;--text:#16161a;--muted:#6c675d;--tomato:#ff5a36}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{position:relative;background:var(--paper) radial-gradient(circle,#d8d0bf 1px,transparent 1.4px) 0 0/26px 26px;color:var(--text);font:400 17px/1.6 Satoshi,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.grain{position:fixed;inset:0;width:100%;height:100%;opacity:.3;mix-blend-mode:multiply;pointer-events:none;z-index:40}
+h1,h2,h3,.hand{font-family:Caveat,cursive;color:var(--ink);font-weight:600;line-height:1.1}
+h2{font-size:clamp(40px,6vw,68px)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--muted);margin-bottom:14px}
+.ch{display:inline-block;opacity:0;filter:blur(1.5px);transform:translateY(3px);transition:opacity .15s,filter .15s,transform .15s}
+.ch.on{opacity:1;filter:none;transform:none}
+.word{display:inline-block;white-space:nowrap}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+.fade.on{opacity:1;transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(18px,4vw,48px)}
+nav.stuck{background:rgba(246,242,233,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{font:italic 28px 'Instrument Serif',serif}
+.links{display:flex;gap:30px;font-size:15px;font-weight:500}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover::after{transform:scaleX(1)}
+.btn{display:inline-block;background:var(--text);color:#fff;border:1.5px solid var(--text);border-radius:99px;padding:10px 22px;font-weight:500;font-size:15px;transition:background .25s,border-color .25s}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--text)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+section{position:relative;max-width:1100px;margin:0 auto;padding:75px 40px}
+#hero{max-width:none;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px 90px;touch-action:auto}
+#doodle{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#hero>*:not(#doodle){position:relative;z-index:1}
+#hi{font-size:36px;transform:rotate(-2deg)}
+#word{width:min(880px,92vw,88vh);aspect-ratio:760/300;display:block;pointer-events:none}
+.headline{font:400 clamp(30px,4vw,50px)/1.15 'Instrument Serif',serif;max-width:800px}
+.sub{color:var(--muted);max-width:600px;margin:12px 0 22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#hero #hint{position:absolute;bottom:22px;left:20px;right:20px;font-size:21px;color:var(--muted);pointer-events:none}
+#hero #bottle{position:absolute;right:4vw;bottom:70px;width:90px;transform:rotate(5deg);cursor:pointer;background:none;border:0}
+#bottle img{width:100%;display:block;filter:drop-shadow(3px 7px 6px rgba(40,30,10,.25))}
+#bottle svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#mouth{position:absolute;width:1px;height:1px}
+.dip{position:absolute;right:100%;top:0;margin-right:6px;white-space:nowrap;font-size:22px;color:var(--muted);transform:rotate(-9deg)}
+#hero #clear{position:absolute;right:4vw;bottom:24px;background:none;border:0;font:600 22px Caveat,cursive;color:var(--muted);cursor:pointer;display:none}
+#about h2{max-width:760px}
+#about p.body{max-width:640px;margin:26px 0;color:var(--text)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;max-width:680px;list-style:none}
+.pills li{border:1.5px solid rgba(22,22,26,.3);border-radius:99px;padding:6px 16px;font-size:14px}
+.step{display:flex;align-items:center;gap:34px;width:min(640px,100%);margin-top:80px}
+.step:nth-of-type(even){margin-left:auto}
+.num{font:400 100px/1 'Instrument Serif',serif;width:90px;text-align:center;flex:none}
+.stext{flex:1}
+.step h3{font-size:44px}
+.step p{color:var(--muted)}
+.icon{width:140px;height:120px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 36px;margin-top:70px}
+.slot{position:relative}
+.card{display:block;background:#fff;padding:10px 10px 16px;box-shadow:0 8px 24px rgba(40,30,10,.12);transform:rotate(var(--r));position:relative;opacity:0;translate:0 26px;transition:opacity .5s,translate .5s,transform .3s,box-shadow .3s}
+.card.on{opacity:1;translate:0 0}
+.card:hover{transform:rotate(0) translateY(-6px);box-shadow:0 16px 36px rgba(40,30,10,.18)}
+.card::before{content:"";position:absolute;width:86px;height:24px;left:calc(50% - 43px);top:-11px;background:rgba(226,214,178,.72);transform:rotate(-3deg)}
+.card img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
+.card h3{font-size:29px;margin:10px 4px 4px}
+.card p{font-size:14px;color:var(--muted);line-height:1.5;margin:0 4px}
+.tag{position:absolute;right:16px;top:16px;background:#fff;border-radius:4px;padding:0 7px;font-size:10px;font-weight:700;letter-spacing:.1em}
+#contact{text-align:center;padding-bottom:170px}
+#contact h2{max-width:720px;margin:0 auto}
+#contact .btn{margin:90px 0 50px;font-size:18px;padding:16px 34px}
+.clinks{display:flex;flex-direction:column;align-items:center;font-size:26px}
+.clinks a{overflow-wrap:anywhere}
+#seal{position:absolute;z-index:2;width:78px;opacity:0;pointer-events:none;filter:drop-shadow(1px 3px 3px rgba(40,20,10,.3))}
+#seal.on{animation:press .5s forwards}
+@keyframes press{0%{opacity:0;transform:scale(1.3) rotate(-12deg)}60%{opacity:1;transform:scale(.94) rotate(-12deg)}100%{opacity:1;transform:scale(1) rotate(-12deg)}}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:30px clamp(18px,4vw,48px);font-size:14px;color:var(--muted)}
+#ink{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3;overflow:hidden}
+#penlayer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:25}
+#pen,#drop{position:absolute;left:0;top:0;will-change:transform}
+#pen img{position:absolute;max-width:none}
+#drop{width:7px;height:10px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;opacity:0}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .links{display:none}
+ section{padding:60px 26px}
+ #hero{padding:80px 14px 180px}
+ #hero #bottle{right:22px;bottom:70px;width:70px}
+ .step,.step:nth-of-type(even){flex-direction:column;align-items:flex-start;gap:14px;margin-left:0}
+ .num{text-align:left;padding-left:20px}
+ .grid{grid-template-columns:1fr}
+ #contact{padding-bottom:200px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#penlayer{display:none}*{transition:none!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<nav id="nav" class="fade">
+  <a class="logo" href="#hero" data-name></a>
+  <div class="links"><a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="#contact">Let's talk ↗</a>
+</nav>
+
+<main>
+<section id="hero">
+  <canvas id="doodle" aria-hidden="true"></canvas>
+  <h1 id="hi" class="hand"></h1>
+  <canvas id="word" role="img" aria-label="portfolio, handwritten"></canvas>
+  <p class="headline fade intro" id="headline"></p>
+  <p class="sub fade intro" id="subline"></p>
+  <div class="cta fade intro"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="#contact">Let's talk ↗</a></div>
+  <p class="hand hint fade intro" id="hint">psst… draw anywhere up here, then scroll. the pen keeps going ✎</p>
+  <button id="bottle" aria-label="Dip the pen to change ink colour">
+    <span class="dip hand">dip me</span>
+    <img src="assets/props/bottle.png" alt="">
+    <svg id="bsvg" viewBox="0 0 314 358"><ellipse id="surface" cx="155" cy="55" rx="54" ry="18" opacity=".8"/><ellipse id="ripple" cx="155" cy="55" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="3" opacity="0"/></svg>
+    <i id="mouth"></i>
+  </button>
+  <button id="clear">clear ✕</button>
+</section>
+
+<section id="about">
+  <p class="kicker fade">ABOUT ME</p>
+  <h2 id="aboutH"></h2>
+  <p class="body fade" id="aboutP"></p>
+  <ul class="pills fade" id="skills"></ul>
+</section>
+
+<section id="process">
+  <p class="kicker">HOW I BUILD</p>
+  <h2 id="processH">Talk, sketch, build, launch.</h2>
+  <div id="steps"></div>
+</section>
+
+<section id="work">
+  <p class="kicker">SELECTED WORK</p>
+  <h2 id="workH">Things I've made.</h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="contact">
+  <p class="kicker">CONTACT</p>
+  <h2 id="contactH">Let's make something people want to touch.</h2>
+  <a class="btn" id="say"></a>
+  <div class="clinks hand" id="clinks"></div>
+  <img id="seal" src="assets/props/seal.png" alt="">
+</section>
+</main>
+<footer><span id="copy"></span><span>scroll back up, the pen rewinds ↑</span></footer>
+
+<svg id="ink" aria-hidden="true"></svg>
+<div id="penlayer" aria-hidden="true"><div id="pen"><img src="assets/props/pen.png" alt=""></div><div id="drop"></div></div>
+
+<script>
+/* ============ YOUR CONTENT: edit here ============ */
+const ME = {
+  name:'madhav', role:'B.Tech CS student & developer',
+  headline:'I build  software that actually works.',
+  subline:'Second-year CS student at South Asian University. Mostly building backend APIs, web apps, and security tools.',
+  aboutHeading:'Part builder, part tinkerer, always debugging.',
+  about:"I'm Madhav Khattar, a second-year B.Tech CSE student at South Asian University, New Delhi. I build practical software across Python backend APIs, applied ML, and cybersecurity. Outside coursework, I compete in national hackathons and do intresting projects.",
+  email:'madhavkhattar13@gmail.com', instagram:'https://github.com/madhavk0001'
+};
+const SKILLS = ['Python & FastAPI','Applied ML & AI','Cybersecurity & Networking','React & Web Apps','C / C++ / Java','Git & Linux'];
+const STEPS = [
+  {title:'Talk', line:'Understand the problem, constraints, and real-world edge cases before touching code.', icon:'talk'},
+  {title:'Sketch', line:'Map out the architecture, data flow, and API routes cleanly on paper first.', icon:'sketch'},
+  {title:'Build', line:'Ship clean, working code across backend APIs, ML pipelines, and minimal UIs.', icon:'build'},
+  {title:'Launch', line:'Test thoroughly, debug edge cases, document clearly, and deploy.', icon:'launch'}
+];
+/* To swap a demo: add a screenshot to assets/work/, set image + link, and demo:false */
+const WORK = [
+  ['swasthya','SwasthyaAI','Multilingual AI patient case-taking and clinical history platform built with React, FastAPI, Gemini, and BHASHINI for Smart India Hackathon 2026.'],
+  ['phishing','Phishing URL Detector','Real-time phishing URL classifier built with Python, Scikit-learn, and FastAPI for cybersecurity detection.'],
+  ['market','SAU Community Marketplace','Peer-to-peer campus buy-and-sell web application built with HTML, CSS, JavaScript, and JSON.'],
+].map(([id,name,line],i)=>({id,name,line,link:'',image:`assets/work/demo-0${i+1}.svg`,demo:true}));
+/* ================================================= */
+
+const POINTS = {pen:{width:382,height:387,tipX:5.5,tipY:381.5,angleFromVerticalDeg:44.7},bottle:{width:314,height:358,mouthX:155.3,mouthY:42.3,radiusX:71.7,radiusY:30}};
+const INKS = ['#1b2560','#2343c4','#ff5a36','#1f6f54'];
+let INK = INKS[0];
+try{const s=localStorage.getItem('ink'); if(INKS.includes(s)) INK=s;}catch(e){}
+
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
+
+/* ---------- content ---------- */
+$$('[data-name]').forEach(e=>e.textContent=ME.name);
+$('#hi').textContent=`hi, i'm ${ME.name}`;
+$('#headline').innerHTML=ME.headline.replace(/\*(.+?)\*/,'<em>$1</em>');
+$('#subline').textContent=ME.subline;
+$('#aboutH').textContent=ME.aboutHeading;
+$('#aboutP').textContent=ME.about;
+$('#skills').innerHTML=SKILLS.map(s=>`<li>${s}</li>`).join('');
+$('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><div class="stext"><h3>${s.title}</h3><p class="fade">${s.line}</p></div><div class="icon" data-icon="${s.icon}"></div></div>`).join('');
+$('#grid').innerHTML=WORK.map((w,i)=>{const t=w.link?'a':'div';return `<div class="slot"><${t} class="card" style="--r:${[-1.6,1.2,-.6][i%3]}deg"${w.link?` href="${w.link}" target="_blank" rel="noopener"`:''}><img src="${w.image}" alt="" width="960" height="600">${w.demo?'<span class="tag">DEMO</span>':''}<h3>${w.name}</h3><p>${w.line}</p></${t}></div>`}).join('');
+$('#say').textContent=`say hi to ${ME.name} ↗`;
+$('#say').href=`mailto:${ME.email}?subject=${encodeURIComponent(`Hi ${ME.name} 👋`)}`;
+$('#clinks').innerHTML=`<a href="${ME.instagram}" target="_blank" rel="noopener">${ME.instagram.replace('https://','')}</a><a href="mailto:${ME.email}">${ME.email}</a>`;
+
+if(coarse) $('#hint').textContent='scroll down. the pen keeps writing ✎';
+
+/* split written headings into characters */
+function split(el){
+  const text=el.textContent; el.textContent=''; el.setAttribute('aria-label',text);
+  text.split(' ').forEach((w,i,a)=>{
+    const ws=document.createElement('span'); ws.className='word'; ws.setAttribute('aria-hidden','true');
+    for(const c of w){const s=document.createElement('span');s.className='ch';s.textContent=c;ws.appendChild(s);}
+    el.appendChild(ws); if(i<a.length-1) el.append(' ');
+  });
+}
+const written=[$('#hi'),$('#aboutH'),$('#processH'),...$$('.step h3'),$('#workH'),$('#contactH')];
+written.forEach(split);
+
+const rect=el=>{const r=el.getBoundingClientRect();return {x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height,r:r.right+scrollX,b:r.bottom+scrollY,cx:r.left+scrollX+r.width/2,cy:r.top+scrollY+r.height/2}};
+
+/* writing text: the pen loops along each line, characters appear behind it */
+function writer(el){
+  const chars=[...el.querySelectorAll('.ch')].map(c=>({c,...rect(c)}));
+  const lines=[];
+  chars.forEach(ch=>{let l=lines[lines.length-1]; if(!l||Math.abs(ch.cy-l.cy)>ch.h*.6){l={cy:ch.cy,h:ch.h,x:ch.x,r:ch.r,chars:[]};lines.push(l);} l.r=Math.max(l.r,ch.r);l.chars.push(ch);});
+  const GAP=60; let len=0; lines.forEach(l=>{l.at=len; l.len=l.r-l.x; len+=l.len+GAP;}); len-=GAP;
+  const at=(l,d)=>{const r=.13*l.h,t=d/(1.15*r);return {x:l.x+d-.45*r*Math.sin(t),y:l.cy+r*Math.cos(t)-.3*r}};
+  return {len,
+    pos(p){const d=p*len;
+      for(let i=0;i<lines.length;i++){const l=lines[i],q=d-l.at;
+        if(q<=l.len) return {...at(l,Math.max(0,q)),lift:0};
+        const n=lines[i+1];
+        if(n&&d<n.at){const t=ease((q-l.len)/GAP),a=at(l,l.len),b=at(n,0);return {x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t)-Math.sin(Math.PI*t)*28,lift:1}}
+      }
+      const l=lines[lines.length-1];return {...at(l,l.len),lift:0};
+    },
+    set(p,color){const d=p*len; lines.forEach(l=>l.chars.forEach(ch=>{const on=p>=1||(p>0&&d>=l.at+ch.cx-l.x); ch.c.classList.toggle('on',on); ch.c.style.color=color||'';}));}
+  };
+}
+
+/* ---------- the hero word ---------- */
+const P=s=>s.trim().split(/\s+/).map(a=>a.split(',').map(Number));
+const STROKES=[
+ {nib:13,blob:true,pts:P('14,212 40,190 62,140 72,116 69,170 64,232 59,284 66,236 71,176 76,146 96,122 122,119 137,142 131,176 107,197 80,192 98,202 130,200 160,178 180,126 160,121 148,150 154,189 178,203 202,189 208,152 196,124 181,122 195,131 222,124 240,106 246,126 263,117 268,146 266,200 284,196 302,166 316,96 322,44 316,108 313,170 319,198 340,202 358,182 376,128 394,62 392,38 378,42 371,84 369,152 366,222 360,282 374,270 381,236 386,206 404,199 426,182 446,124 426,122 414,150 419,189 442,203 465,189 470,152 459,124 445,122 459,131 486,124 506,96 526,56 528,36 515,36 505,66 502,126 502,182 510,200 530,200 548,180 560,148 566,120 564,162 566,196 584,203 604,186 622,124 602,121 590,150 595,189 618,203 641,189 646,152 635,124 621,122 636,130 668,124 700,112')},
+ {nib:13,blob:true,pts:P('296,96 318,92 343,90')},
+ {nib:13,blob:false,pts:P('563,85 566,90 569,95')},
+ {nib:5,blob:true,pts:P('700,112 726,140 724,180 706,224 640,248 480,258 300,256 150,250 70,244')}
+];
+function sample(pts){
+  const out=[];
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    const n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])*1.2));
+    for(let k=i?1:0;k<=n;k++){const t=k/n,t2=t*t,t3=t2*t;
+      out.push([0,1].map(j=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)));}
+  }
+  let cost=0,prev=null; const c=[0];
+  for(let i=1;i<out.length;i++){const dx=out[i][0]-out[i-1][0],dy=out[i][1]-out[i-1][1],l=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+    let turn=prev===null?0:Math.abs(Math.atan2(Math.sin(a-prev),Math.cos(a-prev))); prev=a; cost+=l*(1+Math.min(turn,.6)*9); c.push(cost);}
+  return {pts:out,cost:c,total:cost};
+}
+STROKES.forEach(s=>Object.assign(s,sample(s.pts),{p:0,color:INK}));
+const word=$('#word'),wctx=word.getContext('2d');
+function nibLine(ctx,a,b,w){
+  const n=w/2*Math.SQRT1_2;
+  ctx.beginPath();ctx.moveTo(a[0]+n,a[1]-n);ctx.lineTo(b[0]+n,b[1]-n);ctx.lineTo(b[0]-n,b[1]+n);ctx.lineTo(a[0]-n,a[1]+n);ctx.closePath();ctx.fill();
+  const lw=ctx.lineWidth;ctx.lineWidth=.6;ctx.stroke();ctx.lineWidth=lw;
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+}
+function blob(ctx,p,r){ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill();}
+function indexAt(s,p){const t=p*s.total;let lo=0,hi=s.cost.length-1;while(lo<hi){const m=(lo+hi)>>1;s.cost[m]<t?lo=m+1:hi=m;}return lo;}
+function drawWord(){
+  const dpr=Math.min(devicePixelRatio||1,2),w=word.clientWidth,h=word.clientHeight;
+  if(word.width!==Math.round(w*dpr)){word.width=Math.round(w*dpr);word.height=Math.round(h*dpr);}
+  wctx.setTransform(1,0,0,1,0,0);wctx.clearRect(0,0,word.width,word.height);
+  const k=word.width/760;wctx.setTransform(k,0,0,k,0,0);wctx.lineCap='round';wctx.lineWidth=1.6;
+  for(const s of STROKES){ if(s.p<=0) continue; wctx.fillStyle=wctx.strokeStyle=s.color;
+    const n=indexAt(s,s.p); for(let i=1;i<=n;i++) nibLine(wctx,s.pts[i-1],s.pts[i],s.nib);
+    if(s.blob){blob(wctx,s.pts[0],s.nib*.32); if(s.p>=1) blob(wctx,s.pts[s.pts.length-1],s.nib*.24);}
+  }
+}
+const wordPoint=pt=>{const r=rect(word);return {x:r.x+pt[0]*r.w/760,y:r.y+pt[1]*r.w/760}};
+const restPoint=()=>({...wordPoint([70,244]),lift:1});
+
+/* ---------- the pen ---------- */
+const penEl=$('#pen'),penImg=penEl.firstElementChild;
+let penScale=1;
+function sizePen(){
+  const len=innerWidth<600?150:innerWidth<1100?190:240;
+  penScale=len/Math.hypot(POINTS.pen.width,POINTS.pen.height)*1.02;
+  penImg.style.width=POINTS.pen.width*penScale+'px';
+  penImg.style.left=-POINTS.pen.tipX*penScale+'px';penImg.style.top=-POINTS.pen.tipY*penScale+'px';
+}
+const pen={x:innerWidth+200,y:200,lift:1,tilt:0,init:false};
+function movePen(t){
+  if(!t) return;
+  const k=t.lift<.05?1:.55, px=pen.x;
+  pen.x=lerp(pen.x,t.x,k);pen.y=lerp(pen.y,t.y,k);pen.lift=lerp(pen.lift,t.lift,.25);
+  pen.tilt=lerp(pen.tilt,clamp((pen.x-px)*.6,-9,9),.15);
+  const l=pen.lift, rot=(35-POINTS.pen.angleFromVerticalDeg)+pen.tilt;
+  penEl.style.transform=`translate(${pen.x-scrollX}px,${pen.y-scrollY-12*l}px) rotate(${rot}deg)`;
+  penImg.style.filter=`drop-shadow(${3+14*l}px ${4+20*l}px ${2+9*l}px rgba(40,30,15,${.38-.18*l}))`;
+}
+
+/* ---------- intro ---------- */
+let intro=null, introDone=false;
+const fadeIns=[$('#nav'),...$$('.intro')];
+function moveSeg(dur,to){let from;return {dur,run(p){from=from||{x:pen.x,y:pen.y};const b=to(),t=ease(p);return {x:lerp(from.x,b.x,t),y:lerp(from.y,b.y,t)-Math.sin(Math.PI*t)*28,lift:p<1?1:0}}}}
+const strokeSeg=(i,dur)=>({dur,run(p){const s=STROKES[i];if(!s.p) s.color=INK;s.p=Math.max(p,1e-4);drawWord();return {...wordPoint(s.pts[indexAt(s,s.p)]),lift:0}}});
+let hiW, hiColor;
+function startIntro(){
+  hiW=writer($('#hi')); hiColor=INK;
+  pen.x=innerWidth+180;pen.y=rect($('#hi')).cy-60;
+  const segs=[
+    moveSeg(.7,()=>hiW.pos(0)),
+    {dur:1.1,run(p){hiW.set(p,hiColor);return hiW.pos(p)}},
+    moveSeg(.45,()=>wordPoint(STROKES[0].pts[0])),
+    strokeSeg(0,3.3),
+    moveSeg(.2,()=>wordPoint(STROKES[1].pts[0])), strokeSeg(1,.15),
+    moveSeg(.2,()=>wordPoint(STROKES[2].pts[0])), strokeSeg(2,.12),
+    moveSeg(.2,()=>wordPoint(STROKES[3].pts[0])), strokeSeg(3,1)
+  ];
+  intro={segs,i:0,t:0};
+}
+function finishIntro(){
+  if(introDone) return; introDone=true; intro=null;
+  hiW=writer($('#hi')); hiColor=hiColor||INK; hiW.set(1,hiColor);
+  STROKES.forEach(s=>{if(!s.p) s.color=INK;s.p=1}); drawWord();
+  fadeIns.forEach((e,i)=>setTimeout(()=>e.classList.add('on'),still?0:i*140));
+}
+function stepIntro(dt){
+  const s=intro.segs[intro.i]; intro.t+=dt;
+  const p=clamp(intro.t/s.dur), target=s.run(p);
+  if(p>=1){intro.t=0;intro.i++;if(intro.i>=intro.segs.length) finishIntro();}
+  return target;
+}
+
+/* ---------- the scrolling ink ---------- */
+const svg=$('#ink');
+let pieces=[], cur=0, colors={};
+function inkPiece(d,o={}){
+  const path=document.createElementNS(NS,'path'); const s=o.scale||1;
+  path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke-width',2.6/s);path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');
+  if(o.at) path.setAttribute('transform',`translate(${o.at.x} ${o.at.y}) scale(${s})`);
+  svg.appendChild(path);
+  const len=path.getTotalLength(), off=o.at||{x:0,y:0};
+  const pt=l=>{const q=path.getPointAtLength(l);return {x:off.x+q.x*s,y:off.y+q.y*s}};
+  path.style.strokeDasharray=`${len} ${len+10}`;
+  return {type:'ink',len:len*s,a:pt(0),b:pt(len),pos:p=>({...pt(p*len),lift:0}),
+    set(p,c){path.style.visibility=p>0?'visible':'hidden';path.style.strokeDashoffset=len*(1-p);if(c)path.setAttribute('stroke',c);if(o.after)o.after(p);}};
+}
+function movePiece(a,b,after){
+  return {type:'move',len:Math.hypot(b.x-a.x,b.y-a.y),a,b,pos(p){return {x:lerp(a.x,b.x,p),y:lerp(a.y,b.y,p)-Math.sin(Math.PI*p)*28,lift:1}},set(p){if(after)after(p)}};
+}
+function writePiece(el,after){
+  const w=writer(el);
+  return {type:'write',len:w.len,a:w.pos(0),b:w.pos(1),pos:w.pos,set(p,c){w.set(p,c);if(after)after(p)}};
+}
+function smooth(pts){
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+=`C${p1.x+(p2.x-p0.x)/6} ${p1.y+(p2.y-p0.y)/6} ${p2.x-(p3.x-p1.x)/6} ${p2.y-(p3.y-p1.y)/6} ${p2.x} ${p2.y}`;}
+  return d;
+}
+/* a loose line from a to b through optional waypoints, with a loop on long runs */
+function thread(a,b,via=[]){
+  const W=document.documentElement.clientWidth, keys=[a,...via,{x:Math.max(12,b.x-44),y:b.y-6},b], pts=[a];
+  let longest=1,best=0;
+  for(let i=1;i<keys.length;i++){const d=keys[i].y-keys[i-1].y;if(d>best){best=d;longest=i}}
+  for(let i=1;i<keys.length;i++){
+    const p=keys[i-1],q=keys[i],n=Math.max(1,Math.round(Math.abs(q.y-p.y)/170));
+    for(let k=1;k<n;k++){const t=k/n,sway=(k%2?1:-1)*Math.min(W<700?12:34,70);
+      const m={x:clamp(lerp(p.x,q.x,t)+sway,12,W-12),y:lerp(p.y,q.y,t)};pts.push(m);
+      if(i===longest&&k===Math.ceil((n-1)/2)&&best>300){const s=(m.x>W/2?-1:1)*(W<700?.3:1);
+        pts.push({x:m.x+s*26,y:m.y+22},{x:m.x+s*34,y:m.y-4},{x:m.x+s*14,y:m.y-12},{x:m.x+s*2,y:m.y+12},{x:m.x+s*8,y:m.y+44});}
+    }
+    pts.push(q);
+  }
+  const pc=inkPiece(smooth(pts)); pc.thread=true; return pc;
+}
+const ICONS={
+ talk:['M20 18 L50 18','M20 27 L40 27','M8 10 Q8 4 14 4 L56 4 Q62 4 62 10 L62 34 Q62 40 56 40 L28 40 L16 52 L18 40 L14 40 Q8 40 8 34 Z'],
+ sketch:['M10 50 L14 36 L46 4 L58 16 L26 48 Z','M40 10 L52 22','M34 57 C44 50 54 60 66 52'],
+ build:['M10 8 L60 8 L60 42 L10 42 Z','M3 50 L67 50','M26 18 L18 25 L26 32','M44 18 L52 25 L44 32','M38 16 L32 34'],
+ launch:['M35 4 C48 14 50 30 44 42 L26 42 C20 30 22 14 35 4 Z','M40 22 A5 5 0 1 1 30 22 A5 5 0 1 1 40 22','M26 34 L16 44 L26 44','M44 34 L54 44 L44 44','M30 48 L28 56','M35 48 L35 58','M40 48 L42 56']
+};
+function build(){
+  svg.innerHTML=''; svg.style.height='0px';
+  const H=document.documentElement.scrollHeight, W=document.documentElement.clientWidth;
+  svg.style.height=H+'px';
+  const list=[]; let here=restPoint();
+  const add=p=>{list.push(p);here=p.b;return p};
+  const lift=to=>add(movePiece(here,to));
+  const draw=(d,o)=>{const p=inkPiece(d,o);lift(p.a);return add(p)};
+  const lead=(el,via)=>{const w=writer(el);const s=w.pos(0);add(thread(here,{x:s.x-8,y:s.y},via))};
+  const write=(el,after)=>{const p=writePiece(el,after);lift(p.a);return add(p)};
+  const box=rect($('#about')), left=Math.max(12,box.x+10), right=W<700?W-10:Math.min(W-12,box.r-10);
+  const fade=(els,at=.35)=>p=>els.forEach(e=>e.classList.toggle('on',p>=at));
+
+  /* about */
+  const ah=rect($('#aboutH'));
+  const hl=rect($('#headline'));
+  lead($('#aboutH'),[{x:Math.max(12,Math.min(here.x-30,hl.x-40)),y:hl.cy},{x:left,y:lerp(hl.b,ah.y,.65)}]);
+  write($('#aboutH'),fade($$('#about .fade')));
+
+  /* process */
+  const ph=rect($('#processH')), pills=rect($('#skills')), ap=rect($('#aboutP'));
+  lead($('#processH'),[{x:right,y:Math.max(here.y+30,ah.b)},{x:right,y:ap.b},{x:lerp(left,right,.5),y:lerp(pills.b,ph.y,.4)},{x:left+4,y:ph.y-84}]);
+  write($('#processH'));
+
+  $$('.step').forEach(step=>{
+    const n=rect(step.querySelector('.num')), h=step.querySelector('h3'), icon=step.querySelector('.icon'), r=rect(step);
+    const rx=Math.min(46,n.w/2+10), ry=n.h/2-2, cx=n.cx, cy=n.cy;
+    const loop=[];for(let i=0;i<=60;i++){const t=i/60,a=-2.3+t*Math.PI*2*1.12,k=1+.04*Math.sin(t*17)+.03*t;loop.push({x:cx+rx*k*Math.cos(a),y:cy+ry*k*Math.sin(a)})}
+    const via=[{x:clamp(n.x-40,12,W-12),y:r.y-30}];
+    if(step===$('.step')) via.unshift({x:Math.min(W-12,here.x+14),y:ph.b+6},{x:lerp(left,here.x,.5),y:ph.b+16});
+    add(thread(here,loop[0],via));
+    add(inkPiece(smooth(loop)));
+    write(h,fade([step.querySelector('p')]));
+    const ib=rect(icon);
+    ICONS[icon.dataset.icon].forEach(d=>draw(d,{at:{x:ib.x,y:ib.y},scale:2}));
+  });
+
+  /* work */
+  const wh=rect($('#workH'));
+  lead($('#workH'),[{x:W<700?right:left+80,y:wh.y-90}]);
+  write($('#workH'));
+  draw(`M${wh.x} ${wh.b+4} q${Math.min(150,wh.w*.3)} 9 ${Math.min(330,wh.w*.6)} 1 t${Math.min(120,wh.w*.2)} -6`);
+  $$('.slot').forEach(slot=>{
+    const r=rect(slot), x=r.r-30, y=r.y-20, card=slot.firstElementChild;
+    draw(`M${x} ${y} q5 4 8 10 q9 -18 24 -28`,{after:p=>card.classList.toggle('on',p>.3)});
+  });
+
+  /* contact */
+  const ch=rect($('#contactH')), b=rect($('#say')), phone=W<700;
+  const gr=rect($('#grid'));
+  lead($('#contactH'),[{x:right,y:here.y+50},{x:right,y:gr.b},{x:left,y:ch.y-90}]);
+  write($('#contactH'));
+  const rx=Math.min(b.w/2+24,W/2-14), ry=b.h/2+17;
+  const ex=b.cx+rx*.8, ey=b.cy-ry*.75, sx=Math.min(here.x+12,W-30), sy=here.y;
+  draw(`M${sx} ${sy} C${Math.min(W-10,sx+70)} ${sy+20} ${Math.min(W-10,ex+80)} ${ey-55} ${ex} ${ey}`);
+  draw(`M${ex+3} ${ey-15} L${ex} ${ey} L${ex+16} ${ey-2}`);
+  const ring=[];for(let i=0;i<=60;i++){const t=i/60,a=-.7+t*Math.PI*2*1.12,k=1+.03*Math.sin(t*15);ring.push({x:b.cx+rx*k*Math.cos(a),y:b.cy+ry*k*Math.sin(a)})}
+  draw(smooth(ring));
+  const links=rect($('#clinks'));
+  const hx=phone?W/2-30:b.r+62, hy=phone?links.b+56:b.cy+8;
+  draw(`M${hx} ${hy+12} C${hx-26} ${hy-4} ${hx-18} ${hy-28} ${hx} ${hy-11} C${hx+18} ${hy-28} ${hx+26} ${hy-4} ${hx+1} ${hy+12}`);
+  const seal=$('#seal'), sb=rect($('#contact'));
+  const at={x:hx+34,y:hy-22};
+  seal.style.left=at.x-sb.x+'px';seal.style.top=at.y-sb.y+'px';
+  lift({x:Math.min(W-20,at.x+100),y:at.y+100});
+  list[list.length-1].set=p=>seal.classList.toggle('on',p>=.9);
+
+  /* lay the pieces on the virtual scroll line */
+  let end=0;
+  list.forEach((p,i)=>{
+    const down=Math.max(0,p.b.y-p.a.y);
+    const travel=p.type==='move'||p.thread;
+    p.budget=p.type==='move'?Math.min(12,p.len*.06):p.type==='write'?p.len*.12:p.thread?down*.3+10:p.len*.06+down*.3;
+    p.start=i?end:Math.max(0,p.a.y-60);
+    /* moves and threads stretch or shrink so the pen arrives level with the scroll */
+    end=travel?Math.max(p.start+Math.max(1,p.budget),p.b.y):p.start+Math.max(1,p.budget);
+    p.end=end;p.i=i;p.p=-1;
+  });
+  pieces=list;
+}
+function target(){
+  const max=document.documentElement.scrollHeight-innerHeight, last=pieces[pieces.length-1].end;
+  if(scrollY<2) return 0;
+  return Math.max(scrollY+.62*innerHeight, last-(max-20-scrollY)*2.5);
+}
+function render(){
+  let active=null, done=null;
+  for(const pc of pieces){
+    const p=clamp((cur-pc.start)/(pc.end-pc.start));
+    if(p>0&&!colors[pc.i]) colors[pc.i]=INK;
+    if(p===0) delete colors[pc.i];
+    if(p!==pc.p){pc.p=p;pc.set(p,colors[pc.i]);}
+    if(p>0&&p<1) active=pc; if(p>=1) done=pc;
+  }
+  if(active) return active.pos(active.p);
+  return done?{...done.b,lift:1}:restPoint();
+}
+
+/* ---------- drawing on the hero ---------- */
+const hero=$('#hero'),doodle=$('#doodle'),dctx=doodle.getContext('2d'),clearBtn=$('#clear');
+let doodles=[], drawing=null, hover=null;
+function redrawDoodle(){
+  const dpr=Math.min(devicePixelRatio||1,2),w=hero.clientWidth,h=hero.clientHeight;
+  doodle.width=w*dpr;doodle.height=h*dpr;dctx.setTransform(dpr,0,0,dpr,0,0);
+  for(const s of doodles){dctx.fillStyle=dctx.strokeStyle=s.color;dctx.lineWidth=1.2;dctx.lineCap='round';
+    const q=s.pts.map(p=>[p[0]+w/2,p[1]]); blob(dctx,q[0],2.4);
+    for(let i=1;i<q.length;i++) nibLine(dctx,q[i-1],q[i],8);}
+  clearBtn.style.display=doodles.length?'block':'none';
+}
+const local=e=>[e.pageX-hero.clientWidth/2,e.pageY-rect(hero).y];
+hero.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||e.button!==0||e.target.closest('a,button')) return;
+  finishIntro(); e.preventDefault(); hero.setPointerCapture(e.pointerId);
+  drawing={color:INK,pts:[local(e)]};doodles.push(drawing);redrawDoodle();
+});
+hero.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch') return;
+  hover={x:e.pageX,y:e.pageY,lift:drawing?0:1};
+  if(drawing){const a=drawing.pts[drawing.pts.length-1],b=local(e),w=hero.clientWidth/2;
+    drawing.pts.push(b);dctx.fillStyle=dctx.strokeStyle=drawing.color;dctx.lineWidth=1.2;nibLine(dctx,[a[0]+w,a[1]],[b[0]+w,b[1]],8);clearBtn.style.display='block';}
+});
+['pointerup','pointercancel'].forEach(n=>hero.addEventListener(n,()=>{drawing=null;if(hover)hover.lift=1}));
+hero.addEventListener('pointerleave',()=>{if(!drawing)hover=null});
+clearBtn.onclick=()=>{doodles=[];redrawDoodle()};
+
+/* ---------- the ink bottle ---------- */
+const bottle=$('#bottle'),surface=$('#surface'),ripple=$('#ripple'),drop=$('#drop');
+surface.setAttribute('fill',INK);
+{const m=$('#mouth'); m.style.left=POINTS.bottle.mouthX/POINTS.bottle.width*100+'%'; m.style.top=(POINTS.bottle.mouthY+12)/POINTS.bottle.height*100+'%';}
+let dip=null;
+function changeInk(){
+  INK=INKS[(INKS.indexOf(INK)+1)%INKS.length];
+  surface.setAttribute('fill',INK);
+  try{localStorage.setItem('ink',INK)}catch(e){}
+}
+bottle.addEventListener('click',()=>{ if(dip) return; finishIntro(); if(still){changeInk();return} dip={t:0,from:{x:pen.x,y:pen.y},changed:false}; });
+function stepDip(dt){
+  dip.t+=dt; const t=dip.t, m=rect($('#mouth')), above={x:m.x,y:m.y-55}, down={x:m.x,y:m.y+6};
+  const go=(a,b,p,l)=>({x:lerp(a.x,b.x,ease(p)),y:lerp(a.y,b.y,ease(p))-Math.sin(Math.PI*p)*28,lift:l});
+  if(t<.55) return go(dip.from,above,t/.55,1);
+  if(t<.85) return {x:m.x,y:lerp(above.y,down.y,ease((t-.55)/.3)),lift:0};
+  if(!dip.changed){dip.changed=true;changeInk();}
+  const r=clamp((t-.85)/.5);ripple.setAttribute('rx',10+50*r);ripple.setAttribute('ry',(10+50*r)/3);ripple.setAttribute('opacity',(1-r)*.9);
+  if(t<1.15) return {...down,lift:0};
+  const q=clamp((t-1.45)/.45);
+  drop.style.background=INK;drop.style.opacity=t>1.45&&q<1?1:0;
+  drop.style.transform=`translate(${m.x-scrollX-3}px,${m.y-55-scrollY+q*q*55}px)`;
+  if(t>2){dip=null;drop.style.opacity=0;return null}
+  return {x:m.x,y:lerp(down.y,above.y,ease(clamp((t-1.15)/.3))),lift:1};
+}
+
+
+
+/* ---------- main loop ---------- */
+let last=performance.now(), ready=false;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  if(intro){const t=stepIntro(dt);movePen(t);}
+  else if(ready){
+    cur=lerp(cur,target(),.22); if(Math.abs(target()-cur)<.3) cur=target();
+    let t=render();
+    if(hover&&scrollY<innerHeight*.25&&(drawing||cur<pieces[0].start)) t=hover;
+    if(dip) t=stepDip(dt)||t;
+    movePen(t);
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener('scroll',()=>{
+  $('#nav').classList.toggle('stuck',scrollY>10);
+  if(scrollY>2&&!introDone&&ready) finishIntro();
+},{passive:true});
+
+let timer, lastSize='';
+function relayout(){
+  clearTimeout(timer);timer=setTimeout(()=>{
+    if(intro) finishIntro();
+    sizePen();drawWord();redrawDoodle();
+    if(still) showAll(); else {build();cur=target();}
+    hiW=writer($('#hi'));
+  },150);
+}
+function showAll(){
+  build(); pieces.forEach(p=>p.set(1,INK));
+}
+Promise.race([
+  Promise.all([document.fonts.ready,...['600 40px Caveat','40px "Instrument Serif"','16px Satoshi'].map(f=>document.fonts.load(f).catch(()=>{})),
+    ...$$('img').map(i=>i.decode().catch(()=>{}))]),
+  new Promise(r=>setTimeout(r,3000))
+]).then(()=>document.fonts.ready).then(()=>{
+  sizePen();drawWord();redrawDoodle();
+  if(still){finishIntro();showAll();}
+  else{build(); if(scrollY>2) finishIntro(); else startIntro(); ready=true; cur=target();}
+  requestAnimationFrame(t=>{last=t;frame(t)});
+  lastSize=document.documentElement.clientWidth+'x'+document.body.offsetHeight;
+  new ResizeObserver(()=>{const s=document.documentElement.clientWidth+'x'+document.body.offsetHeight;if(s!==lastSize){lastSize=s;relayout()}}).observe(document.body);
+});
+window.__ink={state:()=>({x:pen.x-scrollX,y:pen.y-scrollY,cur,introDone,done:pieces.filter(p=>p.p>=1).length,total:pieces.length})};
+</script>
+</body>
+</html>
