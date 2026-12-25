@@ -1,0 +1,17 @@
+{
+  "pen": {
+    "width": 382,
+    "height": 387,
+    "tipX": 5.5,
+    "tipY": 381.5,
+    "angleFromVerticalDeg": 44.7
+  },
+  "bottle": {
+    "width": 314,
+    "height": 358,
+    "mouthX": 155.3,
+    "mouthY": 42.3,
+    "radiusX": 71.7,
+    "radiusY": 30.0
+  }
+}
